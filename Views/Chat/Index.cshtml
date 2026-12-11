@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Mini AI Assistant";
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini AI Assistant</title>
+    <link rel="stylesheet" href="@Url.Content("~/css/chat.css")" asp-append-version="true" />
+</head>
+
+
+<body>
+    @Html.AntiForgeryToken()
+
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-icon">✦</span>
+                    <span>Mini AI</span>
+                </div>
+
+                <button class="icon-button mobile-close" onclick="toggleSidebar()" aria-label="Close sidebar">
+                    ✕
+                </button>
+            </div>
+
+            <button class="new-chat-button" onclick="newChat()">
+                <span>＋</span> New chat
+            </button>
+
+            </br>
+            <a href="/Chat/TokenLab" class="sidebar-link">
+                🧪 Token Lab
+            </a>
+            <a href="/Documents/Index" class="sidebar-link">
+                📄 Documents
+            </a>
+            </br>
+            <div class="sidebar-section">
+                <div class="section-title">YOUR CHATS</div>
+                <div id="chatList" class="chat-list">
+                    <div class="empty-history">No previous chats</div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="profile-avatar">V</div>
+                <div>
+                    <div class="profile-name">My Assistant</div>
+                    <div class="profile-status">Local development</div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main chat -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <button class="icon-button menu-button" onclick="toggleSidebar()" aria-label="Open sidebar">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    Mini AI Assistant
+                    <span class="model-label">Prototype</span>
+                </div>
+
+                <button class="clear-button" onclick="newChat()">
+                    Clear chat
+                </button>
+            </header>
+
+            <section class="chat-container">
+
+                <div id="welcomeScreen" class="welcome-screen">
+                    <div class="welcome-icon">✦</div>
+
+                    <h1>How can I help you today?</h1>
+
+                    <p>
+                        Ask a question, explore an idea,
+                        or start learning something new.
+                    </p>
+
+                    <div class="suggestions">
+                        <button onclick="useSuggestion('Explain how LLMs work')">
+                            <strong>Learn AI</strong>
+                            <span>Explain how LLMs work</span>
+                        </button>
+
+                        <button onclick="useSuggestion('What is RAG in AI?')">
+                            <strong>Explore RAG</strong>
+                            <span>Understand retrieval augmented generation</span>
+                        </button>
+
+                        <button onclick="useSuggestion('Explain C# async and await')">
+                            <strong>Learn coding</strong>
+                            <span>Explain C# async and await</span>
+                        </button>
+
+                        <button onclick="useSuggestion('What is function calling?')">
+                            <strong>AI tools</strong>
+                            <span>Understand function calling</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="messages" class="messages"></div>
+
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <small>Assistant is thinking...</small>
+                </div>
+
+            </section>
+
+            <footer class="composer-area">
+                <div class="composer">
+
+                    <textarea id="messageInput" rows="1" placeholder="Message Mini AI Assistant..."
+                              aria-label="Message"></textarea>
+
+                    <button id="sendButton" class="send-button" onclick="sendMessage()" aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+                <div class="disclaimer">
+                    Prototype mode · Responses are currently simulated.
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="@Url.Content("~/js/chat.js")" asp-append-version="true"></script>
+
+</body>
+
+</html>

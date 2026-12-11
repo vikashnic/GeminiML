@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Token Lab";
+}
+
+<div class="container mt-4">
+    @Html.AntiForgeryToken()
+    <h2>Token Lab</h2>
+
+    <p>
+        Understand how Gemini converts text into tokens.
+    </p>
+
+    <textarea id="tokenInput" class="form-control" rows="6" placeholder="Enter your text here...">
+    </textarea>
+
+    <div class="mt-2">
+        <button class="btn btn-primary" onclick="countTokens()">
+            Count Tokens
+        </button>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h4>Characters</h4>
+            <h2 id="characterCount">0</h2>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Words</h4>
+            <h2 id="wordCount">0</h2>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Tokens</h4>
+            <h2 id="tokenCount">-</h2>
+        </div>
+    </div>
+
+    <div id="tokenError" class="text-danger mt-3">
+    </div>
+
+    <hr class="my-4" />
+
+    <h3>Context Window Visualizer</h3>
+
+    <p class="text-muted">
+        See how much of your application's token budget
+        is consumed by the current prompt.
+    </p>
+
+    <div class="mb-3">
+        <label for="contextBudget" class="form-label">
+            Application token budget
+        </label>
+
+        <input type="number" id="contextBudget" class="form-control" value="8000" min="1" max="1000000" />
+    </div>
+
+    <div class="d-flex justify-content-between mb-2">
+        <strong>Context usage</strong>
+        <strong id="contextPercentage">0%</strong>
+    </div>
+
+    <div class="progress" style="height: 22px;">
+        <div id="contextProgress" class="progress-bar bg-success" role="progressbar" style="width: 0%">
+            0%
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <h5 id="usedTokens">0</h5>
+            <small class="text-muted">Used tokens</small>
+        </div>
+
+        <div class="col-md-4">
+            <h5 id="remainingTokens">8,000</h5>
+            <small class="text-muted">Remaining tokens</small>
+        </div>
+
+        <div class="col-md-4">
+            <h5 id="budgetTokens">8,000</h5>
+            <small class="text-muted">Total budget</small>
+        </div>
+    </div>
+
+    <div id="contextMessage" class="mt-3 text-muted">
+        Enter text and click Count Tokens to analyze context usage.
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/tokenlab.js" asp-append-version="true"></script>
+}

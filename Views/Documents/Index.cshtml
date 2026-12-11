@@ -1,0 +1,73 @@
+
+@model List<MiniAIAssistant.Web.Models.Document>
+
+@{
+    ViewData["Title"] = "Knowledge Documents";
+}
+
+<div class="container mt-4">
+    <h2>Knowledge Documents</h2>
+
+    <p>Upload PDF or TXT files to your AI knowledge base.</p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-controller="Documents"
+          asp-action="Upload"
+          method="post"
+          enctype="multipart/form-data"
+          class="mb-4">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Select document</label>
+
+            <input type="file"
+                   name="file"
+                   class="form-control"
+                   accept=".pdf,.txt"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Upload Document
+        </button>
+    </form>
+
+    <hr />
+
+    <h4>Uploaded Documents</h4>
+
+    @if (Model.Count == 0)
+    {
+        <p>No documents uploaded yet.</p>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Uploaded</th>
+                    <th>Chunks</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var document in Model)
+                {
+                    <tr>
+                        <td>@document.FileName</td>
+                        <td>@document.UploadedAt.ToLocalTime()</td>
+                        <td>@document.Chunks.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

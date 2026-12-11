@@ -1,0 +1,10 @@
+# .gitignore
+secret.txt
+env.txt
+config/local.env
+logs/
+tmp/
+Properties/
+Properties/launchSettings.json
+obj/
+bin/

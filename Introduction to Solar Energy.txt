@@ -1,0 +1,16 @@
+Solar energy is the power obtained by harnessing the energy of sunlight. 
+It is one of the fastest-growing renewable energy sources in the world.
+
+Solar panels, also known as photovoltaic (PV) panels, convert sunlight into electricity. 
+A typical solar panel lasts 25–30 years and requires minimal maintenance.
+
+There are two main types of solar systems:
+1. Grid-tied systems – connected to the main electricity grid.
+2. Off-grid systems – operate independently using batteries for storage.
+
+Benefits of solar energy include reduced electricity bills, lower carbon emissions, 
+and increased energy independence. However, solar power generation depends on weather 
+conditions and requires adequate sunlight.
+
+India is one of the leading countries in solar adoption, with major solar parks 
+located in Rajasthan, Karnataka, and Gujarat.
