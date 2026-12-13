@@ -15,16 +15,24 @@ public class ChatController : Controller
     private readonly ApplicationDbContext _db;
     private readonly ISemanticSearchService _ragSearchService;
 
+    private readonly IRerankingService _rerankingService;
+    private readonly IQueryRewritingService _queryRewritingService;
+    private readonly IContextCompressionService _contextCompressionService;
+
     private const int MaxInputTokens = 8000;
     private const int SummaryTriggerMessageCount = 12;
     private const int RecentMessageCount = 6;
 
-    public ChatController(IGeminiService geminiService, ApplicationDbContext db
-    , ISemanticSearchService ragSearchService)
+    public ChatController(IGeminiService geminiService, ApplicationDbContext db,
+    ISemanticSearchService ragSearchService, IRerankingService rerankingService,
+    IQueryRewritingService queryRewritingService, IContextCompressionService contextCompressionService)
     {
         _geminiService = geminiService;
         _db = db;
         _ragSearchService = ragSearchService;
+        _rerankingService = rerankingService;
+        _queryRewritingService = queryRewritingService;
+        _contextCompressionService = contextCompressionService;
     }
 
     [HttpGet]
@@ -191,8 +199,50 @@ public class ChatController : Controller
                 recentMessages,
                 chat.ConversationSummary);
 
-            var searchResults  = await _ragSearchService.SearchAsync(request.Message, 5);
-            var retrievedContext = string.Join(
+            // Retrieve relevant context from RAG search using normal Search.
+            //var searchResults  = await _ragSearchService.SearchAsync(request.Message, 5);
+            
+            // Retrieve relevant context from RAG search using hybrid search.
+            //var searchResults  = await _ragSearchService.HybridSearchAsync(request.Message, 5);
+            
+            //ReRanking is used to rerank the results from the hybrid search using Gemini's capabilities.
+            // Stage 1: Retrieve candidates using semantic + BM25 search.
+            // var candidates = await _ragSearchService.HybridSearchAsync(
+            //     request.Message, 10);
+
+            // // Stage 2: Rerank candidates using Gemini.
+            // var searchResults = await _rerankingService.RerankAsync(
+            //     request.Message, candidates, 5);
+
+            // Stage 1: Rewrite the user's question using conversation history.
+            var rewrittenQuery = await _queryRewritingService.RewriteQueryAsync(
+                request.Message,
+                recentMessages);
+
+            // Stage 2: Retrieve candidates using the rewritten query.
+            var candidates = await _ragSearchService.HybridSearchAsync(
+                rewrittenQuery, 10);
+
+            // Stage 3: Rerank candidates using the rewritten query.
+            var searchResults = await _rerankingService.RerankAsync(
+                rewrittenQuery, candidates, 5);
+
+            // // Stage 4: Build retrieved context using the reranked results.
+            // var retrievedContext = string.Join("\n\n",
+            //     searchResults.Select((result, index) => $"""
+            //         [Source {index + 1}]
+            //         File: {result.FileName}
+            //         Chunk: {result.ChunkIndex}
+            //         Similarity: {result.Similarity:F4}
+
+            //         Content:
+            //         {result.Content}
+            //         """));
+
+            var retrievedContext = await _contextCompressionService.CompressContextAsync(
+                    request.Message, searchResults);
+
+            /* var retrievedContext = string.Join(
                                     "\n\n",
                                     searchResults.Select((result, index) => $"""
                                         [Source {index + 1}]
@@ -202,7 +252,7 @@ public class ChatController : Controller
 
                                         Content:
                                         {result.Content}
-                                        """));
+                                        """)); */
 
             // Generate response using both types of memory.
             var geminiResponse = await _geminiService.GetResponseAsync(

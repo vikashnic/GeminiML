@@ -137,4 +137,19 @@ public class DocumentsController : Controller
             return BadRequest(ex.Message);
         }
     }
+
+    [HttpGet]
+    public async Task<IActionResult> TestBm25(string question)
+    {
+        var results = await _searchService.Bm25SearchAsync(
+            question, 10);
+
+        return Json(results.Select(r => new
+        {
+            r.FileName,
+            r.ChunkIndex,
+            r.Similarity,
+            r.Content
+        }));
+    }
 }
