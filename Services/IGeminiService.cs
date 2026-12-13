@@ -8,4 +8,12 @@ public interface IGeminiService
     Task<int> CountTokensAsync(List<ChatMessage> messages, string? conversationSummary = null);
 
     Task<string> SummarizeConversationAsync(string? existingSummary, List<ChatMessage> messages);
+
+    Task<string> RewriteQueryAsync(
+    string question,
+    List<ChatMessage> conversationHistory);
+
+    Task<string> CompressContextAsync(
+    string question,
+    List<DocumentSearchResult> searchResults);
 }

@@ -23,6 +23,12 @@ builder.Services.AddScoped<IDocumentProcessor, DocumentProcessor>();
 builder.Services.AddScoped<DocumentTextExtractor>();
 builder.Services.AddHttpClient<IEmbeddingService, EmbeddingService>();
 builder.Services.AddScoped<ISemanticSearchService, SemanticSearchService>();
+builder.Services.AddHttpClient<IRerankingService, GeminiRerankingService>();
+builder.Services.AddScoped<IQueryRewritingService, QueryRewritingService>();
+builder.Services.AddScoped<
+    IContextCompressionService,
+    ContextCompressionService>();
+
 
 Console.WriteLine("Environment: " +
     builder.Environment.EnvironmentName);
